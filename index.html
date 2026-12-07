@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obtura Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:,">
+<meta name="description" content="Obtura Studio crée et entretient des sites web sur mesure pour les entreprises, à Nantes. Design, développement et suivi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<script>/*ARRIVE*/try{if(sessionStorage.getItem('obtura-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},3000)}}catch(e){}</script>
+<style>
+/* Layout : minimaliste. Le nom apparaît puis monte en haut de la page, le carrousel en tambour tourne seul en dessous ;
+   puis les services en liste, une longue page qui défile vers la droite (le nom, les images, et le contact en pleine page). */
+:root {
+  --paper: #e8e7e4; --white: #efeeeb; --ink: #141414; --grey: #5d5d5a; --mute: #a9a8a4; --line: rgba(20, 20, 20, .14);
+  --v1: #2f45ff; --v2: #7a3cff; --v3: #ff4f8b; --v4: #ff8a3d; --v5: #22c1ff;
+  --f-mark: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --t-s: .9rem; --t-m: 1.0625rem; --t-l: clamp(1.1rem, 1.4vw, 1.3rem);
+  --gl: max(16px, env(safe-area-inset-left, 0px), 2.4vw);
+  --gr: max(16px, env(safe-area-inset-right, 0px), 2.4vw);
+  --head: 4.4rem;
+  --out: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.76, 0, .24, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html.lock { overflow: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--t-m)/1.5 var(--f-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+.xs { font: 500 .66rem/1.4 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; }
+.mark { font-family: var(--f-mark); font-style: normal; font-weight: 400; letter-spacing: 0; line-height: .9; text-transform: uppercase; }
+.serif { font-family: var(--f-sans); font-style: normal; font-weight: 300; letter-spacing: -.03em; }
+.grad { background: linear-gradient(90deg, var(--v1), var(--v2) 45%, var(--v3) 75%, var(--v4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gut { padding-left: var(--gl); padding-right: var(--gr); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* le mur et la lumière du feuillage */
+.wall { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.wall canvas { position: absolute; left: 0; top: -25%; width: 100%; height: 150%; display: block; will-change: transform; }
+main, .site-foot { position: relative; z-index: 1; }
+
+/* ---------- Menu, toujours en haut ---------- */
+.top { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; height: var(--head); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+  padding-left: var(--gl); padding-right: var(--gr); font-size: var(--t-s); transition: background-color .4s, box-shadow .4s; }
+.top.solid { background: rgba(232, 231, 228, .92); box-shadow: 0 1px 0 var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
+.logo { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; text-decoration: none; letter-spacing: -.01em; }
+.logo .sym { width: 1.35rem; height: 1.35rem; flex: none; border: 0; border-radius: 0; }
+.logo b { font: 400 1.22em/1 "Anton", Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.logo b span { font: 300 .78em/1 "Inter Tight", "Helvetica Neue", Arial, sans-serif; text-transform: none; letter-spacing: -.02em; margin-left: .3em; }
+/* Exception voulue par Gabriel : le « Obtura » de l'animation d'ouverture et du titre au-dessus du carrousel garde sa typo d'origine. */
+.intro .mark, .hero .title { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-style: italic; text-transform: none; letter-spacing: -.015em; line-height: 1; }
+.logo .mark { font-size: 1.75rem; line-height: 1; }
+.logo small { color: var(--grey); margin-left: .1rem; }
+.top nav { display: flex; gap: .3rem; }
+.top nav a { text-decoration: none; padding: .45rem .8rem; border-radius: 99px; transition: background-color .25s; }
+.top nav a:hover, .top nav a.on { background: rgba(20, 20, 20, .07); }
+.top .right { justify-self: end; display: flex; align-items: center; gap: 1.2rem; }
+.top .where { color: var(--grey); }
+.cta { display: inline-flex; align-items: center; gap: .6rem; padding: .62rem 1.15rem; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; }
+.cta span { display: grid; place-items: center; width: 1.7rem; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg, var(--v1), var(--v3)); transition: transform .4s var(--out); }
+.cta:hover span { transform: rotate(-45deg); }
+
+/* ---------- Intro : le nom au centre, puis il monte ---------- */
+.intro { position: fixed; inset: 0; z-index: 100; background: var(--paper); transition: background-color .6s ease; }
+.intro .mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: clamp(4.4rem, 13vw, 14rem); overflow: hidden; padding: .06em .1em; transform-origin: 50% 50%; }
+.intro .mark span { display: block; transform: translateY(110%); animation: up 1s var(--out) .15s forwards; }
+.intro.out { background: transparent; pointer-events: none; }
+.aura { position: absolute; left: 50%; top: 50%; width: min(96vmin, 860px); aspect-ratio: 1.5; translate: -50% -50%; pointer-events: none; transition: opacity .9s ease; }
+.aura i { position: absolute; border-radius: 50%; }
+.aura i:nth-child(1) { left: 4%; top: 14%; width: 52%; height: 70%; background: radial-gradient(closest-side, var(--v1), transparent); opacity: .6; animation: drift1 15s ease-in-out infinite alternate; }
+.aura i:nth-child(2) { right: 2%; top: 8%; width: 48%; height: 64%; background: radial-gradient(closest-side, var(--v3), transparent); opacity: .5; animation: drift2 18s ease-in-out infinite alternate; }
+.aura i:nth-child(3) { left: 30%; bottom: 0; width: 44%; height: 52%; background: radial-gradient(closest-side, var(--v4), transparent); opacity: .55; animation: drift3 13s ease-in-out infinite alternate; }
+.aura i:nth-child(4) { left: 34%; top: 0; width: 34%; height: 46%; background: radial-gradient(closest-side, var(--v2), transparent); opacity: .5; animation: drift2 21s ease-in-out infinite alternate-reverse; }
+.intro.out .aura { opacity: 0; }
+@keyframes up { to { transform: none; } }
+@keyframes drift1 { to { transform: translate(12%, 10%) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(-14%, 12%) scale(.9); } }
+@keyframes drift3 { to { transform: translate(10%, -16%) scale(1.15); } }
+
+/* ---------- 1. Le nom en haut, le carrousel en dessous ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-block: calc(var(--head) + 1.5vh) 1.4rem; overflow: hidden; }
+.hero .title { justify-self: center; font-size: clamp(3.4rem, 8vw, 7.4rem); }
+.ring { position: relative; min-height: 0; margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ring.drag { cursor: grabbing; }
+.ring:focus-visible { outline-offset: -6px; }
+.ring canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ring .fallback { position: absolute; inset: 10% 28%; display: none; }
+.ring .fallback img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.ring.nogl .fallback { display: block; }
+.js .ring, .js .hero .cap { opacity: 0; transform: translateY(24px) scale(.98); transition: opacity 1.1s ease .2s, transform 1.4s var(--out) .2s; }
+.ready .ring, .ready .hero .cap { opacity: 1; transform: none; }
+.hero .cap { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 1rem; }
+.hero .cap > :first-child { color: var(--grey); }
+.hero .now { text-align: center; }
+.hero .now b { display: block; font-weight: 500; font-size: 1.05rem; letter-spacing: -.01em; }
+.hero .now span { color: var(--grey); }
+.hero .cap > :last-child { justify-self: end; color: var(--grey); }
+
+/* ---------- 2. Services, en liste ---------- */
+.services { position: relative; padding-block: clamp(7rem, 18vh, 11rem) clamp(6rem, 14vh, 9rem); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4vw; }
+.s-head { position: sticky; top: calc(var(--head) + 2rem); align-self: start; }
+.s-head .xs { color: var(--grey); margin-bottom: 1.4rem; }
+.s-head h2 { font-size: clamp(2.2rem, 4vw, 3.8rem); letter-spacing: -.045em; }
+.s-head h2 .serif { font-size: 1.1em; }
+.s-head p { margin-top: 1.4rem; color: var(--grey); max-width: 22rem; }
+.s-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.s-list li { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; align-items: baseline; padding: 1.9rem 0; border-bottom: 1px solid var(--line); }
+.s-list li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, var(--v1), var(--v2), var(--v3), var(--v4)); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--out); }
+.s-list li:hover::after { transform: none; }
+.s-list .xs { color: var(--grey); }
+.s-list h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: -.045em; transition: translate .6s var(--out); }
+.s-list li:hover h3 { translate: .5rem 0; }
+.s-list p { color: var(--grey); max-width: 26rem; }
+.js .s-list li { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s var(--out); }
+.js .s-list li.in { opacity: 1; transform: none; }
+
+/* ---------- 3. La page qui défile vers la droite : le nom, les images, le contact ---------- */
+.hz { position: relative; }
+.hz-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hz-track { display: flex; height: 100%; width: max-content; will-change: transform; }
+.p-name { flex: none; width: 58vw; position: relative; }
+.p-name .mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: clamp(4.4rem, 12vw, 11rem); }
+.p-name .foot { position: absolute; left: var(--gl); right: 3vw; bottom: 1.6rem; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 1rem; align-items: end; color: var(--grey); }
+.p-name .foot p:nth-child(2) { color: var(--ink); }
+.p-name .foot p:last-child { text-align: right; }
+.p-mosaic { flex: none; width: 96vw; height: 100%; padding: calc(var(--head) + 6px) 6px 6px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--ink); }
+.tile { position: relative; overflow: hidden; margin: 0; min-width: 0; min-height: 0; }
+.tile img { position: absolute; top: 0; left: -8%; width: 116%; max-width: none; height: 100%; object-fit: cover; }
+.js .tile { opacity: 0; transform: translateX(60%); }
+.tile.in { opacity: 1; transform: none; transition: opacity .9s ease, transform 1.3s var(--out); }
+.p-contact { flex: none; width: 100vw; height: 100%; position: relative; color: #fff; overflow: hidden;
+  background: linear-gradient(115deg, var(--v1) 0%, var(--v2) 40%, var(--v3) 75%, var(--v4) 100%);
+  border-radius: calc(var(--r, 1) * 22vw) 0 0 calc(var(--r, 1) * 22vw) / 50% 0 0 50%; }
+.p-contact .in { position: absolute; inset: calc(var(--head) + 3vh) var(--gr) 2.4rem var(--gl); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: minmax(0, 1fr) auto; gap: 2rem 4vw; }
+.p-contact .xs { color: rgba(255, 255, 255, .82); }
+.p-contact h2 { font: 400 clamp(3.2rem, 8vw, 8rem)/.9 var(--f-mark); text-transform: uppercase; letter-spacing: 0; margin: 1rem 0 2rem; }
+.mail { font-size: clamp(1.3rem, 2.4vw, 2.2rem); letter-spacing: -.03em; overflow-wrap: anywhere; user-select: all; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; font-size: var(--t-s); line-height: 1; padding: .8rem 1.05rem; border-radius: 99px; background: #fff; color: var(--ink); }
+.btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+form { margin-top: 2rem; max-width: 34rem; }
+label { display: block; margin-bottom: .6rem; }
+.field { display: flex; gap: .6rem; border-bottom: 1px solid rgba(255, 255, 255, .5); padding-bottom: .5rem; }
+.field input { flex: 1; min-width: 0; background: transparent; border: 0; color: #fff; font: 400 var(--t-l)/1.4 var(--f-sans); padding: .4rem 0; }
+.field input::placeholder { color: rgba(255, 255, 255, .72); }
+.field input:focus { outline: none; }
+.note { min-height: 1.4em; margin-top: .6rem; font-size: var(--t-s); color: rgba(255, 255, 255, .9); }
+.facts { margin: 0; display: grid; gap: 1rem; align-self: end; }
+.facts div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; border-top: 1px solid rgba(255, 255, 255, .32); padding-top: .8rem; }
+.facts dd { margin: 0; }
+.p-contact .foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: var(--t-s); color: rgba(255, 255, 255, .82); }
+.p-contact .foot a { text-decoration: none; }
+
+.site-foot { padding: 1.6rem var(--gr) calc(1.6rem + env(safe-area-inset-bottom, 0px)) var(--gl); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--grey); font-size: var(--t-s); }
+
+/* curseur, rideau, colonnes */
+.cur { position: fixed; left: 0; top: 0; z-index: 90; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; display: grid; place-items: center; opacity: 0;
+  background: linear-gradient(135deg, var(--v1), var(--v3)); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); transition: width .45s var(--out), height .45s var(--out), margin .45s var(--out), opacity .3s; }
+.cur span { font: 400 .58rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.cur.show { opacity: 1; }
+.cur.link { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.cur.big { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+.cur.big span { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .cur { display: none; } }
+.wipe { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; color: #fff; pointer-events: none; transform: translateY(101%);
+  background: linear-gradient(115deg, var(--v1) 0%, var(--v2) 40%, var(--v3) 75%, var(--v4) 100%); border-radius: 50% 50% 0 0 / 14% 14% 0 0; }
+.wipe p { font: 400 clamp(3rem, 8vw, 7rem)/1 var(--f-mark); text-transform: uppercase; letter-spacing: 0; overflow: hidden; }
+.wipe p span { display: block; transform: translateY(110%); }
+.wipe.hold, .wipe.hold p span { transform: none; border-radius: 0; }
+.wipe.in { transform: none; border-radius: 0; transition: transform .8s var(--io), border-radius .8s var(--io); }
+.wipe.in p span { transform: none; transition: transform .7s var(--out) .25s; }
+.wipe.out { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 14% 14%; transition: transform .9s var(--io), border-radius .9s var(--io); }
+.wipe.out p span { transform: translateY(-110%); transition: transform .4s var(--io); }
+/* arrivée : le rideau couvre la page dès le tout premier affichage */
+html.arriving .wipe { transform: none !important; border-radius: 0 !important; transition: none !important; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 860px) {
+  :root { --head: 3.8rem; }
+  .top { grid-template-columns: 1fr auto; }
+  .top nav, .top .where { display: none; }
+  .hero { min-height: 620px; }
+  .hero .cap { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .hero .cap > :first-child, .hero .cap > :last-child { display: none; }
+  .services { grid-template-columns: 1fr; }
+  .s-head { position: static; }
+  .s-list li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .s-list p { grid-column: 2; }
+  .hz-stage { position: relative; height: auto; overflow: visible; }
+  .hz-track { flex-direction: column; width: 100%; transform: none !important; }
+  .p-name { width: 100%; height: 80svh; }
+  .p-name .mark { font-size: 24vw; }
+  .p-name .foot { right: var(--gr); grid-template-columns: 1fr; }
+  .p-name .foot p:last-child { display: none; }
+  .p-mosaic { width: 100%; height: auto; padding: 6px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 30vw; grid-auto-flow: dense; }
+  .p-mosaic .tile { grid-column: auto / span 2 !important; grid-row: auto / span 1 !important; }
+  .p-mosaic .tile.tall { grid-row: auto / span 2 !important; }
+  .js .tile { opacity: 1; transform: none; }
+  .p-contact { width: 100%; height: auto; border-radius: 28px 28px 0 0; }
+  .p-contact .in { position: relative; inset: auto; grid-template-columns: 1fr; padding: 4rem var(--gr) 2rem var(--gl); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .js .ring, .js .hero .cap, .js .s-list li, .js .tile { opacity: 1; transform: none; }
+  .hz-stage { position: relative; height: auto; }
+  .hz-track { flex-wrap: wrap; width: 100%; transform: none !important; }
+  .p-name, .p-mosaic, .p-contact { width: 100%; height: 100vh; border-radius: 0; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Réglages : carrousel plein écran, services minimalistes, contact sans couleur ---------- */
+.hero { display: block; padding: 0; }
+.ring { position: absolute; left: 0; right: 0; top: calc(var(--head) + 1.2vh + clamp(3.4rem, 6.4vw, 6.4rem) * 1.15); bottom: 3.2rem; margin: 0; }
+.hero .title { position: absolute; z-index: 2; left: 50%; top: calc(var(--head) + 1.2vh); translate: -50% 0; font-size: clamp(3.4rem, 6.4vw, 6.4rem); white-space: nowrap; }
+.hero .cap { position: absolute; left: var(--gl); right: var(--gr); bottom: 1.4rem; }
+.services { display: block; padding-block: clamp(8rem, 22vh, 13rem); }
+.s-top { display: flex; justify-content: space-between; gap: 1rem; color: var(--grey); margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+.s-min { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.s-min li { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; padding: 1rem 0 1.2rem; border-top: 1px solid var(--line); }
+.s-min h3 { font-size: clamp(2.6rem, 6.4vw, 6rem); font-weight: 400; letter-spacing: -.055em; }
+.s-min p { color: var(--grey); max-width: 19rem; text-align: right; font-size: .95rem; }
+.js .s-min li { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform 1s var(--out); }
+.js .s-min li.in { opacity: 1; transform: none; }
+.p-contact { background: transparent; color: var(--ink); border-radius: 0; }
+.p-contact .xs, .p-contact .foot { color: var(--grey); }
+.p-contact .btn { background: var(--ink); color: #fff; }
+.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(20, 20, 20, .3); }
+.p-contact .btn:focus-visible { outline-color: var(--ink); }
+.p-contact .field { border-color: rgba(20, 20, 20, .3); }
+.p-contact .field input { color: var(--ink); }
+.p-contact .field input::placeholder { color: var(--mute); }
+.p-contact .note { color: var(--grey); }
+.p-contact .facts div { border-color: var(--line); }
+@media (max-width: 860px) {
+  .s-min li { flex-direction: column; gap: .3rem; }
+  .s-min p { text-align: left; }
+  .p-contact { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .js .s-min li { opacity: 1; transform: none; } }
+
+/* ---------- Le bas de page en noir : le nom, les images et le contact enchaînent sans rupture ---------- */
+.hz { background: #111; color: #f2f2f0; }
+.p-name .foot { color: #8a8a86; }
+.p-name .foot p:nth-child(2) { color: #f2f2f0; }
+.p-mosaic { background: #111; }
+.p-contact { color: #f2f2f0; }
+.p-contact .xs, .p-contact .foot { color: #8a8a86; }
+.p-contact .btn { background: #f2f2f0; color: #111; }
+.p-contact .btn.line { background: transparent; color: #f2f2f0; box-shadow: inset 0 0 0 1px rgba(242, 242, 240, .35); }
+.p-contact .btn:focus-visible { outline-color: #f2f2f0; }
+.p-contact .field { border-color: rgba(242, 242, 240, .3); }
+.p-contact .field input { color: #f2f2f0; }
+.p-contact .field input::placeholder { color: #6b6b67; }
+.p-contact .note { color: #8a8a86; }
+.p-contact .facts div { border-color: rgba(242, 242, 240, .14); }
+.p-contact .foot a:hover, .p-contact .facts a:hover { color: #fff; }
+.top.dark { background: rgba(17, 17, 17, .92); color: #f2f2f0; box-shadow: 0 1px 0 rgba(255, 255, 255, .1); }
+.top.dark .where { color: #8a8a86; }
+.top.dark nav a:hover, .top.dark nav a.on { background: rgba(255, 255, 255, .1); }
+.top.dark .cta { background: #f2f2f0; color: #111; }
+
+/* ---------- Services : remplissage au survol (repris de la page test, n° 016), puis un petit texte apparaît ---------- */
+.s-min li { cursor: default; }
+.s-min li:focus-visible { outline: none; }
+.s-name { min-width: 0; }
+.s-min h3.fh { padding-bottom: .06em; background: linear-gradient(90deg, var(--v1) 50%, var(--ink) 50%); background-size: 200% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position .7s cubic-bezier(.7, 0, .3, 1); }
+.s-min li:hover h3.fh, .s-min li:focus-within h3.fh { background-position: 0 0; }
+.s-more { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(6px); transition: grid-template-rows .45s var(--out), opacity .3s ease, transform .45s var(--out); }
+.s-min .s-more > p { min-height: 0; overflow: hidden; max-width: 34rem; color: var(--grey); font-size: .95rem; text-align: left; }
+.s-more > p::before { content: ""; display: block; height: .55rem; }
+.s-min li:hover .s-more, .s-min li:focus-within .s-more { grid-template-rows: 1fr; opacity: 1; transform: none; transition-delay: .7s; }
+@media (prefers-reduced-motion: reduce) { .s-min h3.fh { transition: none; } .s-more { transition: none !important; } }
+
+/* ==========================================================================
+   Charte de couleurs (06/12/2026), règle du 60 / 30 / 10 : lin #D9D1CA (60 %), sauge doux #07155F (30 %), terre cuite #AD7B25 (10 %), texte #07155F. Les variables gardent leurs anciens noms : --beige = surfaces (30 %), --sauge = accent (10 %). Ancienne version, comme sur le site du dépôt commun :
+   crème #D9D1CA (60 %, le fond), beige #07155F (30 %, les grandes surfaces), vert sauge #AD7B25 (10 %, les accents).
+   Texte espresso #07155F.
+   ========================================================================== */
+:root {
+  --creme: #D9D1CA; --beige: #07155F; --sauge: #AD7B25;
+  --paper: #D9D1CA; --white: #E9E4DF; --ink: #07155F; --grey: #5C574F; --mute: #A39A90; --line: rgba(7, 21, 95, .15);
+  --v1: #AD7B25; --v2: #6E4B14; --v3: #07155F; --v4: #23317A; --v5: #D4A24A;
+  --c1: #E0D9D2; --c2: #E0D9D2; --c3: #E0D9D2; --c4: #E0D9D2;
+}
+body { background: var(--paper); color: var(--ink); }
+.wipe { background: var(--sauge); color: var(--creme); }
+
+.top.solid { background: rgba(217, 209, 202, .93); }
+/* le bas de page en beige (30 %) : le nom, les images, le contact */
+.hz { background: var(--beige); color: var(--ink); }
+.p-name .foot { color: #DFD8D1; }
+.p-name .foot p:nth-child(2) { color: var(--ink); }
+.p-name .foot .grad { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); font-family: var(--f-sans); font-weight: 300; font-style: normal; font-size: 1em; letter-spacing: -.03em; text-transform: none; }
+.p-mosaic { background: var(--beige); }
+.p-contact { color: var(--ink); }
+.p-contact .xs, .p-contact .foot { color: #DFD8D1; }
+.p-contact .btn { background: var(--ink); color: var(--creme); }
+.p-contact .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(7, 21, 95, .4); }
+.p-contact .btn:focus-visible { outline-color: var(--ink); }
+.p-contact .field { border-color: rgba(7, 21, 95, .35); }
+.p-contact .field input { color: var(--ink); }
+.p-contact .field input::placeholder { color: #5C574F; }
+.p-contact .note { color: #DFD8D1; }
+.p-contact .facts div { border-color: rgba(7, 21, 95, .2); }
+.p-contact .foot a:hover, .p-contact .facts a:hover { color: var(--ink); text-decoration: underline; }
+.top.dark { background: rgba(7, 21, 95, .95); color: var(--ink); box-shadow: 0 1px 0 rgba(7, 21, 95, .14); }
+.top.dark .where { color: #DFD8D1; }
+.top.dark nav a:hover, .top.dark nav a.on { background: rgba(7, 21, 95, .09); }
+.top.dark .cta { background: var(--ink); color: var(--creme); }
+.cta { background: var(--ink); color: var(--creme); }
+.cta span { background: var(--sauge); color: var(--creme); }
+
+/* Charte affinée (04/12/2026) : texte espresso au lieu du vert très foncé, sauge plus clair pour les accents,
+   sauge foncé seulement pour le remplissage des mots (lisible en grand), rideau en sauge avec texte espresso. */
+:root { --sauge-deep: #6E4B14; }
+.wipe { color: var(--ink); }
+.s-min h3.fh { background-image: linear-gradient(90deg, var(--sauge-deep) 50%, var(--ink) 50%); }
+
+/* ---------- Menu du téléphone : un bouton « Menu » qui ouvre tous les liens en plein écran ---------- */
+.menu-btn { display: none; }
+.m-menu { position: fixed; inset: 0; z-index: 45; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  padding: calc(4.4rem + env(safe-area-inset-top, 0px) + 1.4rem) max(16px, env(safe-area-inset-right, 0px)) calc(1.6rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow-y: auto; }
+.m-menu[hidden] { display: none; }
+.m-menu nav { display: grid; border-top: 1px solid var(--line); }
+.m-menu nav a { display: flex; justify-content: space-between; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line); text-decoration: none;
+  font-family: var(--f-sans); font-size: clamp(2.1rem, 10vw, 3rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; color: var(--ink); }
+.m-menu nav a::after { content: none; font-size: .5em; color: var(--grey); }
+.m-foot { display: grid; gap: 1rem; }
+.m-foot .xs { color: var(--grey); }
+.m-cta { display: flex; justify-content: space-between; align-items: center; padding: .95rem 1.2rem; border-radius: 99px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; }
+body.menu-open { overflow: hidden; }
+.top.menu { background: var(--paper) !important; box-shadow: 0 1px 0 var(--line) !important; color: var(--ink) !important; }
+@media (max-width: 860px) {
+  .menu-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: .55rem 1.05rem; border-radius: 99px; box-shadow: inset 0 0 0 1px rgba(7, 21, 95, .28); font: 500 .9rem/1 var(--f-sans); color: inherit; }
+  .menu-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .top .right .cta, .top .right .hbtn, .top .right .where { display: none; }
+}
+
+/* ---------- Sans chevauchement : titres plus aérés, contact qui tient sur les écrans bas ---------- */
+.m-lead { display: none; }
+.p-contact h2 { line-height: 1; margin: 1.4rem 0 1.6rem; font-size: clamp(3rem, min(8.4vw, 12vh), 8.4rem); }
+.s-min h3 { line-height: 1.02; }
+@media (min-width: 861px) and (max-height: 800px) {
+  .p-contact .in { gap: 1rem 4vw; }
+  .p-contact form { margin-top: 1.1rem; }
+  .p-contact .facts { gap: .6rem; }
+  .p-contact .facts div { padding-top: .5rem; }
+}
+
+/* ---------- Téléphone : refait ---------- */
+@media (max-width: 860px) {
+  .hero { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: .9rem;
+    padding: calc(var(--head) + 1.6rem) 0 2rem; }
+  .hero .title { position: static; translate: none; align-self: center; font-size: 25vw; line-height: 1; }
+  .ring { position: relative; inset: auto; height: clamp(190px, 30svh, 300px); }
+  .hero .cap { position: static; padding: 0 var(--gr) 0 var(--gl); }
+  .m-lead { display: grid; justify-items: center; gap: 1.2rem; padding: 1rem var(--gr) 0 var(--gl); text-align: center; }
+  .m-lead p { max-width: 21rem; color: var(--grey); font-size: 1.05rem; line-height: 1.45; }
+  .services { padding-block: 5rem 4.5rem; }
+  .s-top { margin-bottom: 1.6rem; }
+  .s-min li { padding: 1.1rem 0 1.2rem; }
+  .s-min h3 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  .s-min p { font-size: .95rem; }
+  .p-name { height: auto; padding: 5.5rem var(--gr) 2.4rem var(--gl); display: grid; gap: 2rem; }
+  .p-name .mark { position: static; translate: none; font-size: 24vw; line-height: 1; }
+  .p-name .foot { position: static; display: grid; gap: .8rem; }
+  .p-mosaic { gap: 5px; padding: 5px; grid-auto-rows: 34vw; }
+  .p-contact .in { padding: 4rem var(--gr) 2.4rem var(--gl); gap: 2.6rem; }
+  .p-contact h2 { font-size: clamp(2.8rem, 13vw, 4rem); margin: 1rem 0 1.4rem; }
+  .p-contact .field { flex-wrap: wrap; }
+  .p-contact .field input { flex-basis: 100%; }
+  .facts div { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .p-contact .foot { flex-direction: column; gap: .5rem; }
+}
+
+/* ---------- Passage crème → beige, repris du portfolio (noir ↔ blanc) : quand une zone beige passe le milieu de l'écran,
+   toute la page change de couleur en fondu, 0,9 s, même courbe ---------- */
+.tone { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--beige); opacity: 0; transition: opacity .9s cubic-bezier(.65, 0, .35, 1); }
+body.inverted .tone { opacity: 1; }
+.top { transition: background-color .9s cubic-bezier(.65, 0, .35, 1), box-shadow .4s; }
+body.inverted .top, body.inverted .top.solid { background: rgba(7, 21, 95, .95); }
+@media (prefers-reduced-motion: reduce) { .tone { transition: none; } }
+.hz, .p-mosaic { background: transparent; }
+
+/* charte du 06/12/2026 : sur le sauge, les étiquettes restent foncées ; le rideau et le bouton en terre cuite ont un texte lin */
+.wipe { color: var(--ink); }
+.cta span, .top .hbtn span { color: var(--ink); }
+
+/* ==========================================================================
+   Charte du 06/12/2026 (règle du 60 / 30 / 10) : crème #D9D1CA (fond), olive #07155F (texte, titres et grandes surfaces),
+   rose #AD7B25 (accent ; #6E4B14 pour remplir un mot, lisible). Les surfaces olive sont foncées : le texte y passe en crème.
+   ========================================================================== */
+.wipe { background: #AD7B25; color: #fff; }
+
+.cta span, .top .hbtn span { background: #AD7B25; color: #040B33; }
+body.inverted .top, body.inverted .top.solid, .top.dark { background: rgba(7, 21, 95, .95) !important; color: #D9D1CA !important; box-shadow: 0 1px 0 rgba(217, 209, 202, .14) !important; }
+body.inverted .top .where, .top.dark .where { color: rgba(217, 209, 202, .7) !important; }
+body.inverted .top nav a:hover, body.inverted .top nav a.on, body.inverted .top nav a[aria-current] { background: rgba(217, 209, 202, .1) !important; }
+body.inverted .top .cta, body.inverted .top .hbtn, .top.dark .cta { background: #D9D1CA !important; color: #07155F !important; }
+body.inverted .menu-btn { box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .5); }
+.lab-pink::after, .xs.u::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #AD7B25; }
+
+body.inverted .hz, body.inverted .hz .p-name, body.inverted .p-name .foot, body.inverted .p-name .foot p, body.inverted .p-contact, body.inverted .p-contact .xs, body.inverted .p-contact .foot, body.inverted .p-contact .note, body.inverted .p-contact a { color: #D9D1CA !important; }
+body.inverted .p-name .foot .grad { color: #D9D1CA !important; -webkit-text-fill-color: #D9D1CA; font-family: var(--f-sans); font-weight: 300; font-style: normal; font-size: 1em; text-transform: none; letter-spacing: -.03em; }
+body.inverted .p-contact .btn { background: #D9D1CA !important; color: #07155F !important; }
+body.inverted .p-contact .btn.line { background: transparent !important; color: #D9D1CA !important; box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .55) !important; }
+body.inverted .p-contact .field { border-color: rgba(217, 209, 202, .4) !important; }
+body.inverted .p-contact .field:focus-within { border-color: #AD7B25 !important; }
+body.inverted .p-contact .field input { color: #D9D1CA !important; }
+body.inverted .p-contact .field input::placeholder { color: rgba(217, 209, 202, .6) !important; }
+body.inverted .p-contact .facts div { border-color: rgba(217, 209, 202, .22) !important; }
+body.inverted .p-contact h2 { color: #D9D1CA; }
+/* un mot écrit en rose sur la page du nom, comme sur les maquettes */
+.p-name .script { position: absolute; left: 50%; top: calc(50% + clamp(2.6rem, 6.4vw, 6.6rem)); translate: -12% 0; font: 300 clamp(1.6rem, 3.2vw, 3rem)/1 var(--f-sans); letter-spacing: -.03em; color: #6E4B14; white-space: nowrap; }
+.s-top .xs:first-child::after { content: ""; display: block; width: 1.3rem; height: 2px; margin-top: .45rem; background: #AD7B25; }
+.m-menu nav a { font-family: "Anton", Impact, sans-serif; font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
+body.inverted .p-name .script { color: #D9D1CA; } /* charte : pas de texte terre cuite sur le bleu */
+@media (max-width: 860px) { .p-name .script { position: static; translate: none; justify-self: center; } }
+.hz, .p-contact, .p-name, .p-name .foot, .cta, .cta h2, .cta .sign, .cta .foot { transition: color .9s cubic-bezier(.65, 0, .35, 1); }
+/*NAV-CSS*/
+/* ---------- Menu du haut, animations reprises de la page test :
+   « Pilule à surbrillance » (une pastille glisse sous le lien survolé), « Liens qui roulent » (le mot monte, son double arrive),
+   « Remplissage arrondi » sur le bouton (le rose monte du bas). La page où l'on est : pastille olive pleine et point rose. ---------- */
+html { scrollbar-gutter: stable; }
+.top nav { position: relative; gap: .2rem !important; }
+.top nav .hl { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 99px; background: rgba(7, 21, 95, .09); opacity: 0; pointer-events: none;
+  transition: transform .45s cubic-bezier(.2, .75, .2, 1), width .45s cubic-bezier(.2, .75, .2, 1), opacity .25s; }
+.top nav.hov .hl { opacity: 1; }
+.top nav a { position: relative; z-index: 1; background: none !important; box-shadow: none !important; border-radius: 99px !important; padding: .45rem .85rem !important; display: inline-flex; align-items: center; gap: .45rem; }
+.top nav a .rl { display: block; overflow: hidden; height: 1.25em; line-height: 1.25; }
+.top nav a .rl span { display: block; transition: transform .45s cubic-bezier(.7, 0, .3, 1); text-shadow: 0 1.25em 0 currentColor; }
+.top nav a:hover .rl span, .top nav a:focus-visible .rl span { transform: translateY(-1.25em); }
+.top nav a.here { background: rgba(7, 21, 95, .08) !important; box-shadow: inset 0 0 0 1px rgba(7, 21, 95, .28) !important; }
+body.inverted .top nav .hl { background: rgba(217, 209, 202, .12); }
+body.inverted .top nav a.here { background: rgba(217, 209, 202, .1) !important; box-shadow: inset 0 0 0 1px rgba(217, 209, 202, .35) !important; }
+.top .cta, .top .hbtn { position: relative; overflow: hidden; isolation: isolate; }
+.top .cta::before, .top .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #AD7B25; transform: translateY(101%); border-radius: 50% 50% 0 0;
+  transition: transform .5s cubic-bezier(.2, .75, .2, 1), border-radius .5s; }
+.top .cta:hover::before, .top .hbtn:hover::before, .top .cta:focus-visible::before { transform: none; border-radius: 0; }
+.top .cta:hover, .top .hbtn:hover { color: #07155F !important; }
+.top .cta:hover span, .top .hbtn:hover span { background: #07155F !important; color: #D9D1CA !important; transform: rotate(-45deg); }
+/* rideau : à l'arrivée sur une page, il est déjà fermé avant le premier affichage */
+.wipe.hold { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .top nav .hl, .top nav a .rl span, .top .cta::before { transition: none; } }
+/*END-NAV-CSS*/
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"><canvas id="light"></canvas></div>
+<div class="tone" aria-hidden="true"></div>
+<div class="wipe" id="wipe" aria-hidden="true"><p><span id="wipe-label"></span></p></div>
+<script>/*EARLY*/(function(){try{var l=sessionStorage.getItem('obtura-wipe');if(l&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('obtura-wipe');window.__arrived=l;document.getElementById('wipe').className='wipe hold';document.getElementById('wipe-label').textContent=l;}}catch(e){}document.documentElement.classList.remove('arriving');})();</script>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="aura"><i></i><i></i><i></i><i></i></div>
+  <p class="mark"><span>Obtura</span></p>
+</div>
+
+<header class="top" id="top">
+  <a class="logo" href="#accueil" data-label="Obtura" aria-label="Obtura Studio, haut de page"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z"/></svg><b>Obtura<span>Studio</span></b></a>
+  <nav aria-label="Navigation principale">
+    <a href="projets.html" data-label="Projets">Projets</a>
+    <a href="services.html" data-label="Services">Services</a>
+    <a href="equipe.html" data-label="Équipe">Équipe</a>
+    <a href="contact.html" data-label="Contact">Contact</a>
+  </nav>
+  <div class="right"><span class="where">Nantes, FR</span><a class="cta" href="#contact" data-label="Contact">Démarrer un projet</a><button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button></div>
+</header>
+<div class="m-menu" id="m-menu" hidden>
+  <nav aria-label="Menu">
+    <a href="projets.html" data-label="Projets">Projets</a>
+    <a href="services.html" data-label="Services">Services</a>
+    <a href="equipe.html" data-label="Équipe">Équipe</a>
+    <a href="contact.html" data-label="Contact">Contact</a>
+  </nav>
+  <div class="m-foot">
+    <a class="m-cta" href="#contact" data-label="Contact">Démarrer un projet</a>
+    <p class="xs">Nantes, FR · contact@obturastudio.fr</p>
+  </div>
+</div>
+
+
+<main>
+  <!-- 1. Le nom et le carrousel -->
+  <section class="hero gut" id="accueil" aria-labelledby="hero-mark">
+    <h1 class="mark title" id="hero-mark">Obtura<span class="sr"> Studio, création et maintenance de sites web à Nantes</span></h1>
+    <div class="ring" id="ring" role="region" aria-roledescription="carrousel" aria-label="Pages du studio, flèches gauche et droite pour tourner">
+      <canvas id="ring-gl"></canvas>
+      <div class="fallback"><img id="ring-fallback" src="images/projets/boutique.jpg" alt=""></div>
+    </div>
+    <div class="cap">
+      <p class="xs">Studio web · Nantes</p>
+      <p class="now" aria-live="polite"><b id="p-name">Projets</b><span class="xs" id="p-type">La grille</span></p>
+      <p class="xs">Glisser · ← →</p>
+    </div>
+    <div class="m-lead">
+      <p>Création et maintenance de sites web sur mesure, à Nantes.</p>
+      <a class="cta" href="#contact" data-label="Contact">Démarrer un projet</a>
+    </div>
+    <ul class="sr">
+      <li><a href="https://gabyaillet.github.io/port/magasin/index.html">La boutique Obtura, intro en 3D</a></li>
+      <li><a href="https://gabyaillet.github.io/port/vitrine/">La ville en 2CV, scène 3D</a></li>
+      <li><a href="https://gabyaillet.github.io/port/projets.html">Le Cellier et le générateur de particules, projets d'IUT</a></li>
+      <li>Six concepts fictifs : Maison Brioche, Atelier Ligne, Le Petit Comptoir, Pétale, Garage du Pont, Élan</li>
+    </ul>
+  </section>
+
+  <!-- 2. Services -->
+  <section class="services gut" id="services" aria-labelledby="t-serv">
+    <div class="s-top"><p class="xs" id="t-serv">Services</p><p class="xs">Tout votre site, de A à Z</p></div>
+    <ul class="s-min">
+      <li tabindex="0"><div class="s-name"><h3 class="fh">Création</h3><div class="s-more"><p>Maquette avant le code, textes et structure des pages, mise en ligne et nom de domaine.</p></div></div><p>De la première maquette à la mise en ligne.</p></li>
+      <li tabindex="0"><div class="s-name"><h3 class="fh">Design</h3><div class="s-more"><p>Une palette et une typographie à vous, des pages pensées pour vos clients, des animations sobres.</p></div></div><p>Couleurs, typographie, mise en page.</p></li>
+      <li tabindex="0"><div class="s-name"><h3 class="fh">Développement</h3><div class="s-more"><p>Chargement rapide, adapté au téléphone comme à l’ordinateur, et les bases du référencement.</p></div></div><p>Rapide, lisible partout, bien trouvé sur Google.</p></li>
+      <li tabindex="0"><div class="s-name"><h3 class="fh">Maintenance</h3><div class="s-more"><p>Mises à jour, sauvegardes, corrections rapides et nouvelles pages quand il en faut.</p></div></div><p>Mises à jour et corrections, sur la durée.</p></li>
+    </ul>
+  </section>
+
+  <!-- 3. Le nom, les images, le contact -->
+  <section class="hz" id="studio" aria-label="Le studio" data-dark>
+    <div class="hz-stage">
+      <div class="hz-track" id="hz-track">
+        <div class="p-name">
+          <p class="mark" aria-hidden="true">Obtura</p>
+          <p class="script" aria-hidden="true">Nantes</p>
+          <div class="foot xs">
+            <p>Studio web<br>Nantes, 2026</p>
+            <p>Création et maintenance de sites <b class="grad" style="font-weight:inherit">sur mesure</b> pour les entreprises.</p>
+            <p>Défiler →</p>
+          </div>
+        </div>
+
+        <div class="p-mosaic" id="mosaic" aria-hidden="true">
+          <figure class="tile" style="grid-column:1/2;grid-row:1/2"><img src="images/canopee.jpg" alt=""></figure>
+          <figure class="tile tall" style="grid-column:1/2;grid-row:2/4"><img src="images/cascade-xl.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:2/4;grid-row:1/2"><img src="images/nuages.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:2/3;grid-row:2/3"><img src="images/ponton.jpg" alt=""></figure>
+          <figure class="tile tall" style="grid-column:3/4;grid-row:2/4"><img src="images/cretes.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:2/3;grid-row:3/4"><img src="images/neige.jpg" alt=""></figure>
+          <figure class="tile tall" style="grid-column:4/6;grid-row:1/3"><img src="images/brume-xl.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:4/5;grid-row:3/4"><img src="images/lac.jpg" alt=""></figure>
+          <figure class="tile" style="grid-column:5/6;grid-row:3/4"><img src="images/collines.jpg" alt=""></figure>
+          <figure class="tile tall" style="grid-column:6/7;grid-row:1/4"><img src="images/ocean.jpg" alt=""></figure>
+        </div>
+
+        <section class="p-contact" id="contact" aria-labelledby="t-contact">
+          <div class="in">
+            <div>
+              <p class="xs">Contact</p>
+              <h2 id="t-contact">Parlons de votre site.</h2>
+              <p class="mail" id="mail">contact@obturastudio.fr</p>
+              <div class="actions">
+                <button class="btn" type="button" id="copy">Copier l'adresse</button>
+                <a class="btn line" href="mailto:contact@obturastudio.fr">Ouvrir la messagerie</a>
+              </div>
+              <form id="brief" novalidate>
+                <label class="xs" for="brief-text">Ou décrivez votre projet en une phrase</label>
+                <div class="field">
+                  <input id="brief-text" type="text" placeholder="Un site pour ma boulangerie à Rezé" autocomplete="off">
+                  <button class="btn" type="submit">Envoyer</button>
+                </div>
+                <p class="note" id="note" role="status"></p>
+              </form>
+            </div>
+            <dl class="facts">
+              <div><dt class="xs">Où</dt><dd>Nantes, et partout à distance</dd></div>
+              <div><dt class="xs">Qui</dt><dd><a href="equipe.html" data-label="Équipe">Gabriel Aillet et Arthur Goubill</a> ↗</dd></div>
+              <div><dt class="xs">Réseaux</dt><dd>Instagram et TikTok : Obtura Web</dd></div>
+            </dl>
+            <div class="foot"><span>© 2026 Obtura Studio</span><span>Photos : Unsplash · <a href="mentions-legales.html" data-label="Mentions légales">Mentions légales</a></span><a href="#accueil" data-label="Obtura">Retour en haut ↑</a></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Le mur d'enduit et la lumière qui passe à travers le feuillage (repris de « magasin », simplifié).
+   Dessiné en petit (1/4) puis agrandi : le flou ne coûte presque rien. Pendant le défilement, la toile
+   est seulement déplacée ; elle n'est redessinée qu'au rythme lent des feuilles. */
+(() => {
+  const cv = document.getElementById('light');
+  if (!cv) return;
+  const g = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const SC = .25, PER = 2.4, PAR = .3, MARG = .25;
+  let W = 0, H = 0, OFF = 0, d0 = 0;
+  const spots = Array.from({ length: 34 }, () => ({ x: rnd(), y: rnd() * 2.4, rx: .05 + rnd() * .12, ry: .03 + rnd() * .07, a: rnd() * 3, ph: rnd() * 9, f: .04 + rnd() * .06, amp: .004 + rnd() * .005 }));
+  const leaves = Array.from({ length: 150 }, () => ({ x: rnd() * 1.2 - .1, y: rnd() * 2.4, r: .012 + rnd() * .03, a: rnd() * 3, ph: rnd() * 9, f: .06 + rnd() * .1, amp: .002 + rnd() * .004 }));
+  const branches = [
+    { x0: -.05, y0: .25, x1: .35, y1: 1.05, w: .022 }, { x0: .78, y0: -.05, x1: 1.05, y1: .55, w: .03 },
+    { x0: .6, y0: 1.05, x1: 1.05, y1: .62, w: .016 }, { x0: -.05, y0: .8, x1: .18, y1: .55, w: .012 },
+    { x0: .55, y0: 1.5, x1: -.05, y1: 2.1, w: .02 }, { x0: 1.05, y0: 1.75, x1: .7, y1: 2.35, w: .014 }
+  ];
+  const lay1 = document.createElement('canvas'), lay2 = document.createElement('canvas'), g1 = lay1.getContext('2d'), g2 = lay2.getContext('2d');
+  const wy = y => { const o = y - scrollY * PAR / innerHeight; return ((o + .7) % PER + PER) % PER - .7; };
+  function size() {
+    W = Math.max(64, Math.round(innerWidth * SC)); H = Math.max(64, Math.round(innerHeight * SC)); OFF = Math.round(H * MARG);
+    cv.width = lay1.width = lay2.width = W; cv.height = lay1.height = lay2.height = H + 2 * OFF;
+  }
+  function draw(t) {
+    d0 = scrollY; cv.style.transform = '';
+    const HH = H + 2 * OFF, m = Math.max(W, H), wind = Math.sin(t * .09) * .6 + Math.sin(t * .031 + 2) * .4;
+    g1.clearRect(0, 0, W, HH); g2.clearRect(0, 0, W, HH);
+    g1.fillStyle = '#E2DBD5';
+    for (const s of spots) {
+      const dx = (Math.sin(t * s.f + s.ph) + Math.sin(t * s.f * 1.7 + s.ph * 2) * .5 + wind * .6) * s.amp, dy = Math.cos(t * s.f * .8 + s.ph) * s.amp;
+      g1.beginPath(); g1.ellipse((s.x + dx) * W, (wy(s.y) + dy) * H + OFF, s.rx * m, s.ry * m, s.a + wind * .05, 0, 7); g1.fill();
+    }
+    g2.fillStyle = '#CBC2BA'; g2.strokeStyle = '#CBC2BA'; g2.lineCap = 'round';
+    for (const b of branches) {
+      const sway = wind * .012, sh = wy((b.y0 + b.y1) / 2) - (b.y0 + b.y1) / 2, y0 = b.y0 + sh, y1 = b.y1 + sh;
+      g2.lineWidth = b.w * m; g2.beginPath(); g2.moveTo(b.x0 * W, y0 * H + OFF);
+      g2.quadraticCurveTo(((b.x0 + b.x1) / 2 + sway) * W, ((y0 + y1) / 2 - sway) * H + OFF, (b.x1 + sway * 1.5) * W, y1 * H + OFF); g2.stroke();
+    }
+    for (const l of leaves) {
+      const dx = (Math.sin(t * l.f + l.ph) + wind) * l.amp, dy = Math.cos(t * l.f * 1.3 + l.ph) * l.amp;
+      g2.beginPath(); g2.ellipse((l.x + dx) * W, (wy(l.y) + dy) * H + OFF, l.r * m, l.r * m * .45, l.a, 0, 7); g2.fill();
+    }
+    g.filter = 'none'; g.globalAlpha = 1; g.fillStyle = '#D9D1CA'; g.fillRect(0, 0, W, HH);
+    g.filter = `blur(${Math.round(m * .03)}px)`; g.drawImage(lay1, 0, 0);
+    g.filter = `blur(${Math.round(m * .014)}px)`; g.globalAlpha = .45; g.drawImage(lay2, 0, 0);
+    g.filter = 'none'; g.globalAlpha = 1;
+  }
+  size();
+  addEventListener('resize', () => { size(); draw(performance.now() / 1000); });
+  if (!('filter' in g)) cv.style.filter = 'blur(14px)';
+  if (reduce) { draw(0); return; }
+  const IDLE = matchMedia('(hover: none) and (pointer: coarse)').matches ? 100 : 66;
+  let lastDraw = 0, lastY = -1;
+  function loop(now) {
+    if (scrollY !== lastY) {
+      lastY = scrollY; const shift = (scrollY - d0) * PAR;
+      if (Math.abs(shift) > innerHeight * MARG * .8) { draw(now / 1000); lastDraw = now; }
+      else cv.style.transform = `translate3d(0, ${(-shift).toFixed(1)}px, 0)`;
+    }
+    if (now - lastDraw > IDLE && !document.hidden) { draw(now / 1000); lastDraw = now; }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Les écrans du carrousel, dessinés en 2D (1280 × 800) dans des toiles hors écran, puis posés sur le tambour.
+   Pages sombres façon portfolio éditorial (#111, typographie blanche, filets fins), avec le contenu réel d'Obtura. */
+window.ObturaScreens = (() => {
+  const W = 1520, H = 800, M = 48;
+  const INK = '#111111', WHITE = '#f2f2f0', GREY = '#8a8a86', DIM = '#3a3a38', LINE = 'rgba(255,255,255,.10)', SAUGE = '#07155F', BEIGE = '#D4A24A';
+  const SANS = '"Inter Tight", "Helvetica Neue", Arial, sans-serif', SERIF = 'Anton, Impact, "Arial Narrow", sans-serif', MONO = '"Inter Tight", "Helvetica Neue", Arial, sans-serif';
+
+  const PROJECTS = [
+    ['La boutique Obtura', 'Intro en 3D', 'En ligne', 'boutique'],
+    ['La ville en 2CV', 'Scène 3D', 'En ligne', 'ville-2cv'],
+    ['Le Cellier', 'Boutique de vins', "Projet d'IUT", 'vins'],
+    ['Générateur de particules', 'Programmation', "Projet d'IUT", 'particules'],
+    ['Maison Brioche', 'Boulangerie', 'Concept fictif', 'concept-1'],
+    ['Atelier Ligne', "Cabinet d'architecte", 'Concept fictif', 'concept-2'],
+    ['Le Petit Comptoir', 'Bistrot', 'Concept fictif', 'concept-3'],
+    ['Pétale', 'Fleuriste', 'Concept fictif', 'concept-4'],
+    ['Garage du Pont', 'Garage', 'Concept fictif', 'concept-5'],
+    ['Élan', 'Coach sportif', 'Concept fictif', 'concept-6']
+  ];
+
+  const IMAGES = {
+    boutique: 'images/projets/boutique.jpg', 'ville-2cv': 'images/projets/ville-2cv.jpg', vins: 'images/projets/vins.jpg', particules: 'images/projets/particules.jpg',
+    'concept-1': 'images/projets/concept-1.jpg', 'concept-2': 'images/projets/concept-2.jpg', 'concept-3': 'images/projets/concept-3.jpg', 'concept-4': 'images/projets/concept-4.jpg',
+    'concept-5': 'images/projets/concept-5.jpg', 'concept-6': 'images/projets/concept-6.jpg', sentier: 'images/sentier-xl.jpg', gabriel: 'images/equipe/gabriel.jpg'
+  };
+
+  /* ---------- petits outils de dessin ---------- */
+  const font = (g, f) => { g.font = f; };
+  const text = (g, s, x, y, f, c, align = 'left') => { font(g, f); g.fillStyle = c; g.textAlign = align; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  const line = (g, x0, y0, x1, y1, c = LINE) => { g.strokeStyle = c; g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + .5, y0 + .5); g.lineTo(x1 + .5, y1 + .5); g.stroke(); };
+  const wrap = (g, s, x, y, maxW, lh, f, c) => {
+    font(g, f); g.fillStyle = c; g.textAlign = 'left';
+    let row = '', yy = y;
+    for (const w of s.split(' ')) { const t = row ? row + ' ' + w : w; if (g.measureText(t).width > maxW && row) { g.fillText(row, x, yy); row = w; yy += lh; } else row = t; }
+    if (row) g.fillText(row, x, yy);
+    return yy;
+  };
+  const cover = (g, img, x, y, w, h) => {
+    if (!img || !img.naturalWidth) { g.fillStyle = '#1d1d1b'; g.fillRect(x, y, w, h); return; }
+    const r = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / r, sh = h / r;
+    g.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
+  };
+  const LOGO = new Path2D('M44.05,60.02C45.91,59.69 48.38,58.56 51.04,56.82C56.51,53.24 59.91,49.03 61.37,44.05C62.34,40.72 62.28,37.30 61.20,34.38C59.76,30.49 56.86,27.94 52.92,27.11C52.43,27.01 51.94,26.98 50.80,26.98C49.51,26.98 49.20,27.00 48.53,27.15C45.71,27.78 42.74,29.64 40.41,32.24C39.41,33.36 38.41,34.71 36.57,37.47C33.80,41.62 32.93,42.77 31.30,44.40C30.72,44.98 29.95,45.67 29.59,45.94C27.92,47.18 25.94,48.04 23.85,48.44C22.80,48.63 20.15,48.61 19.17,48.39C17.00,47.91 15.41,47.05 14.04,45.63C12.81,44.36 12.07,42.98 11.66,41.23C11.53,40.65 11.50,40.30 11.50,39.26C11.50,37.31 11.80,36.11 12.76,34.20C13.31,33.09 13.87,32.24 14.67,31.27C15.22,30.61 16.62,29.24 17.37,28.62C21.22,25.43 26.52,23.44 32.17,23.06C34.43,22.91 36.33,23.10 39.30,23.77C40.09,23.95 41.01,24.14 41.34,24.19C42.13,24.31 43.68,24.31 44.28,24.19C46.64,23.75 48.40,22.31 49.39,20.03C49.79,19.10 49.95,18.39 49.99,17.26C50.08,15.09 49.52,13.26 48.17,11.23C47.51,10.24 46.06,8.73 45.03,7.95C42.30,5.90 38.86,4.57 34.94,4.04C33.58,3.85 30.19,3.85 28.87,4.04C25.86,4.46 23.29,5.24 20.80,6.51C13.66,10.12 7.60,17.46 4.12,26.70C2.22,31.74 1.57,36.83 2.29,41.05C2.95,44.85 4.64,48.53 7.24,51.80C7.85,52.57 9.79,54.49 10.56,55.09C12.55,56.63 14.51,57.58 16.67,58.07C17.36,58.22 17.63,58.24 19.12,58.24C20.94,58.23 21.48,58.16 22.85,57.76C25.76,56.90 28.25,55.21 30.58,52.51C31.69,51.22 32.58,49.92 34.24,47.19C35.17,45.66 36.54,43.55 37.12,42.77C37.76,41.90 38.86,40.72 39.52,40.18C41.67,38.43 44.18,38.23 45.73,39.68C47.12,40.97 47.31,43.13 46.23,45.36C45.60,46.64 45.10,47.26 42.83,49.53C40.74,51.63 39.93,52.56 39.31,53.64C38.48,55.07 38.21,56.45 38.54,57.62C39.10,59.65 41.14,60.53 44.05,60.02Z');
+  const chrome = (g, dark = true, active = '') => {
+    const c = dark ? WHITE : INK, mute = dark ? GREY : '#6b6b67';
+    g.save(); g.translate(M - 1, 25); g.scale(22 / 64, 22 / 64); g.fillStyle = c; g.fill(LOGO); g.restore();
+    text(g, 'OBTURA', M + 28, 44, `400 27px ${SERIF}`, c);
+    let x = W - M;
+    for (const n of ['Contact', 'Équipe', 'Studio', 'Projets']) { font(g, `500 15px ${SANS}`); const w = g.measureText(n).width; text(g, n, x, 42, `500 15px ${SANS}`, n === active ? c : mute, 'right'); x -= w + 28; }
+    line(g, M, 66, W - M, 66, dark ? LINE : 'rgba(0,0,0,.12)');
+  };
+  const foot = (g, l, r, dark = true) => {
+    text(g, l, M, H - 30, `400 12px ${MONO}`, dark ? GREY : '#6b6b67');
+    text(g, r, W - M, H - 30, `400 12px ${MONO}`, dark ? GREY : '#6b6b67', 'right');
+  };
+  const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); return [c, g]; };
+  const bg = (g, col) => { g.fillStyle = col; g.fillRect(0, 0, W, H); };
+
+  /* ---------- les vues ---------- */
+  const views = [
+    { name: 'Projets', sub: 'La grille', link: '#studio', draw(g, im) {
+      bg(g, INK); chrome(g, true, 'Projets');
+      text(g, 'INDEX — PROJETS (10)', M, 108, `400 13px ${MONO}`, GREY);
+      text(g, 'Grille', W - M, 108, `500 15px ${SANS}`, WHITE, 'right');
+      const keys = [0, 1, 2, 3, 4, 5, 8, 9], cw = (W - 2 * M - 3 * 16) / 4, ch = 300;
+      keys.forEach((k, i) => {
+        const x = M + (i % 4) * (cw + 16), y = 132 + Math.floor(i / 4) * (ch + 18);
+        cover(g, im[PROJECTS[k][3]], x, y, cw, ch - 66);
+        text(g, PROJECTS[k][0], x, y + ch - 36, `500 17px ${SANS}`, WHITE);
+        text(g, PROJECTS[k][1].toUpperCase(), x, y + ch - 14, `400 11px ${MONO}`, GREY);
+        text(g, PROJECTS[k][2], x + cw, y + ch - 36, `400 14px ${SANS}`, GREY, 'right');
+      });
+      foot(g, 'OBTURA STUDIO · NANTES', '01 / 08');
+    } },
+    { name: 'Index', sub: 'Tous nos projets', link: '#studio', draw(g, im) {
+      bg(g, INK); chrome(g, true, 'Projets');
+      text(g, 'INDEX', M, 108, `400 13px ${MONO}`, GREY);
+      const on = 4;
+      PROJECTS.forEach((p, i) => text(g, p[0], M, 172 + i * 54, `500 44px ${SANS}`, i === on ? BEIGE : DIM));
+      const rx = W - M - 520; cover(g, im['concept-1'], rx, 132, 520, 326);
+      text(g, '05 / 10', rx, 500, `400 13px ${MONO}`, GREY);
+      wrap(g, 'Concept de site pour une boulangerie de quartier : la carte du jour, les horaires et la commande à emporter.', rx, 538, 480, 28, `400 19px ${SANS}`, '#c9c9c5');
+      text(g, 'CONCEPT FICTIF', rx, 672, `400 12px ${MONO}`, GREY);
+      foot(g, 'SURVOLEZ UN NOM', '02 / 08');
+    } },
+    { name: '404', sub: 'Page introuvable', link: '#accueil', draw(g) {
+      bg(g, INK); chrome(g, true);
+      text(g, '404', W / 2, H / 2 + 70, `500 230px ${SANS}`, BEIGE, 'center');
+      text(g, 'Page introuvable', M, H - 92, `500 22px ${SANS}`, WHITE);
+      text(g, "La page demandée n'existe pas, ou plus.", M, H - 64, `400 16px ${SANS}`, GREY);
+      text(g, "RETOUR À L'ACCUEIL →", W - M, H - 64, `400 12px ${MONO}`, WHITE, 'right');
+      foot(g, '', '03 / 08');
+    } },
+    { name: 'Bonjour', sub: 'Accueil', link: '#services', draw(g, im) {
+      bg(g, INK); cover(g, im.sentier, 0, 0, W, H);
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(10,10,10,.55)'); gr.addColorStop(1, 'rgba(10,10,10,.82)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      chrome(g, true);
+      font(g, `500 104px ${SANS}`); const a = 'Bonjour, ici '; const wa = g.measureText(a).width;
+      font(g, `300 122px ${SANS}`); const b = 'Obtura.'; const wb = g.measureText(b).width;
+      const x0 = (W - wa - wb) / 2;
+      text(g, a, x0, H / 2 + 34, `500 104px ${SANS}`, WHITE); text(g, b, x0 + wa, H / 2 + 34, `300 122px ${SANS}`, WHITE);
+      wrap(g, 'Création et maintenance de sites web pour les entreprises, à Nantes.', M, H - 104, 360, 26, `400 18px ${SANS}`, '#d6d6d2');
+      text(g, 'DÉFILER ↓', W - M, H - 78, `400 12px ${MONO}`, WHITE, 'right');
+    } },
+    { name: 'Maison Brioche', sub: 'Étude de cas', link: '#studio', draw(g, im) {
+      bg(g, '#D9D1CA'); chrome(g, false, 'Projets');
+      text(g, 'ÉTUDE DE CAS · CONCEPT FICTIF', M, 116, `400 13px ${MONO}`, '#6b6b67');
+      text(g, 'Maison Brioche', M, 196, `500 64px ${SANS}`, INK);
+      wrap(g, "Un site de boulangerie de quartier : la carte du jour, les horaires et la commande à emporter, lisibles d'un coup d'œil sur téléphone.", M, 254, 470, 30, `400 20px ${SANS}`, '#3d3d3a');
+      [['Secteur', 'Boulangerie'], ['Statut', 'Concept fictif'], ['Livré', 'Maquette'], ['Studio', 'Obtura']].forEach((r, i) => {
+        const y = 470 + i * 52; line(g, M, y, M + 480, y, 'rgba(0,0,0,.14)');
+        text(g, r[0].toUpperCase(), M, y + 32, `400 12px ${MONO}`, '#6b6b67'); text(g, r[1], M + 180, y + 32, `400 18px ${SANS}`, INK);
+      });
+      cover(g, im['concept-1'], 640, 96, W - M - 640, H - 96 - M);
+      foot(g, '', '', false);
+    } },
+    { name: 'Archive', sub: 'Projet, catégorie, statut', link: '#studio', draw(g) {
+      bg(g, INK); chrome(g, true, 'Projets');
+      const cols = [M, 600, 1020, W - M];
+      ['PROJET', 'CATÉGORIE', 'STATUT'].forEach((h, i) => text(g, h, cols[i], 120, `400 12px ${MONO}`, GREY));
+      text(g, 'LIEN', cols[3], 120, `400 12px ${MONO}`, GREY, 'right');
+      line(g, M, 136, W - M, 136, 'rgba(255,255,255,.22)');
+      [600, 1020].forEach(x => line(g, x - 24, 136, x - 24, 136 + PROJECTS.length * 56, LINE));
+      PROJECTS.forEach((p, i) => {
+        const y = 136 + i * 56;
+        text(g, p[0], cols[0], y + 36, `500 20px ${SANS}`, WHITE); text(g, p[1], cols[1], y + 36, `400 18px ${SANS}`, '#c9c9c5');
+        text(g, p[2], cols[2], y + 36, `400 18px ${SANS}`, p[2] === 'En ligne' ? WHITE : GREY);
+        text(g, p[2] === 'Concept fictif' ? '—' : '↗', cols[3], y + 36, `400 18px ${SANS}`, WHITE, 'right');
+        line(g, M, y + 56, W - M, y + 56);
+      });
+      foot(g, 'ARCHIVE · 10 PROJETS', '06 / 08');
+    } },
+    { name: 'Le studio', sub: 'Gabriel et Arthur', link: 'equipe.html', draw(g, im) {
+      bg(g, INK); chrome(g, true, 'Équipe');
+      text(g, 'LE STUDIO', M, 116, `400 13px ${MONO}`, GREY);
+      text(g, 'Deux étudiants,', M, 210, `500 66px ${SANS}`, WHITE);
+      text(g, 'un seul studio.', M, 286, `300 78px ${SANS}`, WHITE);
+      wrap(g, 'On crée et on entretient des sites web pour les entreprises, et on fait tout à deux : le design, le développement et le lien avec vous.', M, 352, 520, 30, `400 19px ${SANS}`, '#c9c9c5');
+      [['Gabriel Aillet', 'Cofondateur'], ['Arthur Goubill', 'Cofondateur']].forEach((p, i) => {
+        const x = M + i * 270; line(g, x, 560, x + 240, 560, 'rgba(255,255,255,.22)');
+        text(g, p[1].toUpperCase(), x, 592, `400 12px ${MONO}`, GREY); text(g, p[0], x, 624, `500 22px ${SANS}`, WHITE);
+      });
+      cover(g, im.gabriel, 820, 96, W - M - 820, H - 96 - M);
+      text(g, 'GABRIEL AILLET', 836, H - M - 18, `400 12px ${MONO}`, WHITE);
+      foot(g, 'NANTES', '07 / 08');
+    } },
+    { name: 'Contact', sub: 'Parlons de votre site', link: '#contact', draw(g) {
+      bg(g, INK); chrome(g, true, 'Contact');
+      text(g, 'CONTACT', M, 116, `400 13px ${MONO}`, GREY);
+      text(g, 'Parlons de', M, 330, `300 150px ${SANS}`, WHITE);
+      text(g, 'votre site.', M, 470, `300 150px ${SANS}`, BEIGE);
+      text(g, 'contact@obturastudio.fr', M, 580, `500 36px ${SANS}`, WHITE);
+      [['Où', 'Nantes, et partout à distance'], ['Réseaux', 'Instagram et TikTok : Obtura Web']].forEach((r, i) => {
+        const x = W - M - 520; const y = 500 + i * 62; line(g, x, y, W - M, y, 'rgba(255,255,255,.22)');
+        text(g, r[0].toUpperCase(), x, y + 34, `400 12px ${MONO}`, GREY); text(g, r[1], x + 130, y + 34, `400 18px ${SANS}`, WHITE);
+      });
+      foot(g, '© 2026 OBTURA STUDIO', '08 / 08');
+    } }
+  ];
+
+  /* charge les images et les polices, puis dessine chaque vue ; rend des toiles prêtes à envoyer à la carte graphique */
+  async function build() {
+    const im = {};
+    await Promise.all(Object.entries(IMAGES).map(([k, src]) => new Promise(res => { const i = new Image(); i.onload = () => { im[k] = i; res(); }; i.onerror = res; i.src = src; })));
+    try { await Promise.all([`500 40px ${SANS}`, `400 40px ${SANS}`, `300 40px ${SANS}`, `400 12px ${MONO}`].map(f => document.fonts.load(f))); } catch (e) {}
+    return views.map(v => { const [c, g] = canvas(); v.draw(g, im); return c; });
+  }
+  return { views, build, W, H };
+})();
+
+</script>
+<script>
+/* Le tambour d'écrans (WebGL, sans bibliothèque) et son contrôleur.
+   - Scène : chaque écran est une bande de cylindre vue de l'extérieur ; celui du centre bombe vers nous, les voisins fuient.
+     Géométrie relevée sur la vidéo de référence : caméra à 1,6 rayon, écrans de 0,55 rad, espacés de 0,64 rad.
+   - Mouvement libre : glisser (avec inertie), trackpad ou molette horizontale, flèches, clic sur un écran voisin.
+   - Au repos : la rotation relevée image par image sur la vidéo (un écran toutes les 1,73 s, sans arrêt).
+   - Flou de mouvement horizontal proportionnel à la vitesse. */
+window.ObturaCarousel = function (opts) {
+  const { el, canvas: cv, count: N, textures: texSources, onChange = () => {}, onOpen = () => {}, active = () => true, share = () => .5, maxH = .9, slow = 1, reduce = false } = opts;
+  const mod = (n, m) => ((n % m) + m) % m;
+
+  /* ---------- la courbe de la vidéo ---------- */
+  const CURVE = [0, .0019, .0039, .0081, .0122, .0163, .0223, .0284, .0344, .0423, .0503, .0581, .0678, .0795, .0909, .1061, .1228, .1413, .1613, .1863,
+    .2161, .2508, .295, .3519, .4247, .5108, .5948, .6625, .7145, .7552, .7877, .815, .8391, .8595, .8762, .8933, .9062, .9173, .9284, .9375,
+    .9466, .9534, .9605, .9675, .9722, .977, .9817, .9842, .9891, .9914, .9939, .9964, 1];
+  const PERIOD = (CURVE.length - 1) / 30 * 1000;
+  const along = ms => { const f = (ms % PERIOD) / 1000 * 30, i = Math.floor(f); return Math.floor(ms / PERIOD) + CURVE[i] + (CURVE[i + 1] - CURVE[i]) * (f - i); };
+
+  /* ---------- état ---------- */
+  // géométrie de la vidéo (caméra à 1,6 rayon, écrans de 0,55 rad espacés de 0,64 rad) ; écrans au format 1,9 pour remplir la largeur sans trop de hauteur
+  const STEP = .64, PW = .55, PH = 0.2690, CZ = 1.6;
+  let pos = 0, vel = 0, goal = null, mode = 'auto', base = 0, clock = 0, lastInput = -1e9, lastNow = 0, shown = -1, visible = true;
+  let dragging = false, dragX = 0, dragPos = 0, samples = [], moved = 0;
+
+  /* ---------- scène WebGL ---------- */
+  let draw = () => {}, fRef = 1, aspRef = 1;
+  const gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false });
+  const tex = [];
+  if (!gl) el.classList.add('nogl');
+  else {
+    const vs = `attribute vec2 a; uniform float c, w, h, cz, asp, f; varying vec2 uv; varying float sh;
+      void main(){ float phi = c + (a.x - .5) * w; vec3 p = vec3(sin(phi), (a.y - .5) * h, cos(phi));
+        uv = vec2(a.x, 1. - a.y); sh = 1. - .12 * smoothstep(.3, 1.5, abs(c));
+        float z = p.z - cz; gl_Position = vec4(p.x * f / asp, p.y * f, .5 * (-z), -z); }`;
+    // bords lissés au pixel près (dérivées écran) : plus d'escalier en haut et en bas des cartes vues de biais
+    const deriv = !!gl.getExtension('OES_standard_derivatives');
+    const fs = (deriv ? '#extension GL_OES_standard_derivatives : enable\n' : '') + `precision mediump float; uniform sampler2D t; uniform float ar, bl; varying vec2 uv; varying float sh;
+      void main(){ vec2 q = abs(uv - .5) * vec2(ar, 1.); vec2 b = vec2(ar * .5, .5) - .012;
+        float d = length(max(q - b, 0.)) - .012;
+        float aa = ${deriv ? 'max(fwidth(d) * .9, 1e-4)' : '.003'};
+        float al = 1. - smoothstep(-aa, aa, d + aa);
+        vec3 col = vec3(0.);
+        for (int k = -3; k <= 3; k++) col += texture2D(t, vec2(clamp(uv.x + float(k) * bl, 0., 1.), uv.y)).rgb;
+        gl_FragColor = vec4(col / 7. * sh, al); }`;
+    const mk = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) el.classList.add('nogl');
+    else {
+      gl.useProgram(pr);
+      const S = 48, verts = [];
+      for (let i = 0; i < S; i++) { const x0 = i / S, x1 = (i + 1) / S; verts.push(x0, 0, x1, 0, x0, 1, x0, 1, x1, 0, x1, 1); }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = n => gl.getUniformLocation(pr, n);
+      const u = { c: U('c'), w: U('w'), h: U('h'), cz: U('cz'), asp: U('asp'), f: U('f'), ar: U('ar'), bl: U('bl') };
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      for (let i = 0; i < N; i++) {
+        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([17, 17, 17, 255]));
+        tex.push(t);
+      }
+      draw = (blur) => {
+        const dpr = Math.min(2, devicePixelRatio || 1), w = el.clientWidth, h = el.clientHeight;
+        if (!w || !h) return;
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+        gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        const asp = w / h, f = Math.min(share() * asp * (CZ - Math.cos(PW / 2)) / Math.sin(PW / 2), maxH * (CZ - 1) / (PH / 2));
+        fRef = f; aspRef = asp;
+        gl.uniform1f(u.w, PW); gl.uniform1f(u.h, PH); gl.uniform1f(u.cz, CZ); gl.uniform1f(u.asp, asp); gl.uniform1f(u.f, f); gl.uniform1f(u.ar, 2.045); gl.uniform1f(u.bl, blur);
+        const order = [];
+        for (let i = 0; i < N; i++) { const c = (mod(i - pos + N / 2, N) - N / 2) * STEP; if (Math.abs(c) < 1.62) order.push([i, c]); }
+        order.sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
+        order.forEach(([i, c]) => { gl.uniform1f(u.c, c); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.drawArrays(gl.TRIANGLES, 0, S * 6); });
+      };
+    }
+  }
+  // quand les écrans sont dessinés, on les envoie à la carte graphique
+  // les écrans passent en 2048 × 1024 (puissance de deux) pour avoir des versions réduites (mipmaps) :
+  // le petit texte du haut des cartes ne scintille plus quand une carte rapetisse en tournant
+  const setTextures = canvases => {
+    if (!gl || !tex.length) return;
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+    const pot = document.createElement('canvas'); pot.width = 2048; pot.height = 1024; const pg = pot.getContext('2d');
+    pg.imageSmoothingQuality = 'high';
+    canvases.forEach((c, i) => {
+      pg.clearRect(0, 0, 2048, 1024); pg.drawImage(c, 0, 0, 2048, 1024);
+      gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pot);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    });
+  };
+  if (texSources) texSources.then(setTextures);
+
+  /* ---------- quel écran est sous le pointeur ---------- */
+  const screenX = phi => Math.sin(phi) * fRef / aspRef / (CZ - Math.cos(phi));   // de -1 à 1
+  const pick = clientX => {
+    const r = el.getBoundingClientRect(), x = (clientX - r.left) / r.width * 2 - 1;
+    let best = null;
+    for (let i = 0; i < N; i++) {
+      const d = mod(i - pos + N / 2, N) - N / 2, c = d * STEP;
+      if (Math.abs(c) > 1.5) continue;
+      const a = screenX(c - PW / 2), b = screenX(c + PW / 2);
+      if (x >= Math.min(a, b) && x <= Math.max(a, b)) best = { i, d };
+    }
+    return best;
+  };
+  const pxPerScreen = () => el.clientWidth * share() * .9;
+
+  /* ---------- entrées ---------- */
+  const touch = () => { lastInput = performance.now(); if (mode === 'auto') { mode = 'free'; vel = 0; } };
+  const to = d => { touch(); goal = Math.round(goal ?? pos) + d; };
+  el.addEventListener('pointerdown', e => {
+    if (e.button) return; touch(); dragging = true; moved = 0; goal = null; vel = 0;
+    dragX = e.clientX; dragPos = pos; samples = [[performance.now(), pos]];
+    el.setPointerCapture(e.pointerId); el.classList.add('drag');
+  });
+  el.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - dragX; moved = Math.max(moved, Math.abs(dx));
+    pos = dragPos - dx / pxPerScreen(); lastInput = performance.now();
+    samples.push([performance.now(), pos]); if (samples.length > 6) samples.shift();
+  });
+  const release = e => {
+    if (!dragging) return; dragging = false; el.classList.remove('drag');
+    if (moved < 5) {   // un clic : un voisin vient au centre, le centre s'ouvre
+      const hit = pick(e.clientX);
+      if (hit && Math.abs(hit.d) > .5) goal = Math.round(pos) + Math.round(hit.d);
+      else if (hit) { goal = Math.round(pos); onOpen(mod(hit.i, N)); }
+      return;
+    }
+    const [t0, p0] = samples[0], [t1, p1] = samples[samples.length - 1];
+    vel = t1 > t0 ? (p1 - p0) / ((t1 - t0) / 1000) : 0;
+    vel = Math.max(-12, Math.min(12, vel));
+  };
+  el.addEventListener('pointerup', release); el.addEventListener('pointercancel', release);
+  // trackpad ou molette horizontale (la molette verticale reste pour la page)
+  el.addEventListener('wheel', e => {
+    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!dx) return;
+    e.preventDefault(); touch(); goal = null;
+    vel += dx / pxPerScreen() * 22; vel = Math.max(-12, Math.min(12, vel));
+  }, { passive: false });
+  el.tabIndex = 0;
+  el.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { to(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { to(-1); e.preventDefault(); }
+    if (e.key === 'Enter') onOpen(mod(Math.round(pos), N));
+  });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(el);
+
+  /* ---------- boucle ---------- */
+  function frame(now) {
+    const dt = lastNow ? Math.min(.05, (now - lastNow) / 1000) : 0; lastNow = now;
+    const prev = pos;
+    const running = visible && !document.hidden && active();
+    if (mode === 'auto') {
+      if (running && !reduce) clock += dt * 1000;
+      pos = base + along(clock / slow);
+    } else if (!dragging) {
+      if (goal !== null) {                                    // ressort amorti vers l'écran visé
+        const k = 1 - Math.exp(-dt * 9); pos += (goal - pos) * k;
+        if (Math.abs(goal - pos) < .001) { pos = goal; goal = null; }
+      } else if (Math.abs(vel) > .35) {                       // inertie après un lancer
+        pos += vel * dt; vel *= Math.exp(-dt * 3.2);
+      } else { goal = Math.round(pos); vel = 0; }             // puis il se pose sur l'écran le plus proche
+      // sans geste depuis 3,5 s et bien posé : la rotation de la vidéo reprend depuis cet écran
+      if (goal === null && !reduce && now - lastInput > 3500 && Math.abs(pos - Math.round(pos)) < .002) { mode = 'auto'; base = Math.round(pos); clock = 0; }
+    }
+    const v = dt ? Math.abs(pos - prev) / dt : 0;              // écrans par seconde
+    const ci = mod(Math.round(pos), N);
+    if (ci !== shown) { shown = ci; onChange(ci); }
+    if (visible) draw(reduce ? 0 : Math.min(.022, Math.max(0, v - .6) * .0035));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return { current: () => mod(Math.round(pos), N), go: to, setTextures };
+};
+
+</script>
+<script>
+(() => {
+  const html = document.documentElement;
+  html.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = () => innerWidth <= 860;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const mod = (n, m) => ((n % m) + m) % m;
+  const $ = id => document.getElementById(id);
+  const hz = $('studio'), track = $('hz-track'), contact = $('contact');
+  let hzDist = 0;
+
+  /* ---------- Aller à une section (le contact est au bout de la page qui défile vers la droite) ---------- */
+  const yOf = el => {
+    if (el === contact && hzDist > 0) return Math.round(hz.getBoundingClientRect().top + scrollY + hzDist);
+    if (el === hz && hzDist > 0) return Math.round(hz.getBoundingClientRect().top + scrollY);
+    return Math.round(el.getBoundingClientRect().top + scrollY - (el.id === 'services' ? 0 : 0));
+  };
+
+  /* ---------- Rideau : arrivée depuis une autre page, départ, changement de section ---------- */
+  const wipe = $('wipe'), wl = $('wipe-label');
+  let arrived = null, wiping = false;
+  arrived = window.__arrived || null;
+  if (arrived && !reduce) {
+    Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { wipe.className = 'wipe out'; setTimeout(() => wipe.className = 'wipe', 900); })));
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || reduce || wiping || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || a.href.startsWith('mailto:')) return;
+    const href = a.getAttribute('href'), label = a.dataset.label || 'Obtura';
+    if (href.startsWith('#')) {
+      const t = document.querySelector(href); if (!t) return;
+      e.preventDefault(); wiping = true;
+      wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
+      setTimeout(() => { scrollTo(0, yOf(t)); setTimeout(() => { wipe.className = 'wipe out'; setTimeout(() => { wipe.className = 'wipe'; wiping = false; }, 900); }, 120); }, 820);
+      return;
+    }
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname) return;
+    e.preventDefault();
+    if (wipe.classList.contains('in')) return;            // double clic : le rideau est déjà en route
+    try { sessionStorage.setItem('obtura-wipe', label); } catch (err) {}
+    wl.textContent = label; wipe.className = 'wipe'; void wipe.offsetWidth; wipe.classList.add('in');
+    setTimeout(() => { location.href = url.href; }, 820);
+  });
+  // retour arrière : le navigateur peut ressortir la page telle qu'on l'a quittée, rideau fermé ; on le rouvre
+  addEventListener('pageshow', e => { if (e.persisted) wipe.className = 'wipe'; });
+
+  /* ---------- Intro : le nom au centre, puis il monte à sa place, et le carrousel apparaît ---------- */
+  const intro = $('intro'), heroMark = $('hero-mark');
+  const ready = () => { html.classList.add('ready'); html.classList.remove('lock'); heroMark.style.opacity = ''; if (intro.isConnected) intro.remove(); };
+  if (reduce || arrived || location.hash) ready();
+  else {
+    html.classList.add('lock'); heroMark.style.opacity = 0;
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      // on mesure le mot lui-même (sans la marge du masque) et on garde le rapport des tailles de police
+      const m = intro.querySelector('.mark'), word = m.querySelector('span');
+      const a = word.getBoundingClientRect(), b = heroMark.getBoundingClientRect();
+      const k = parseFloat(getComputedStyle(heroMark).fontSize) / parseFloat(getComputedStyle(m).fontSize);
+      m.style.overflow = 'visible';
+      m.style.transition = 'transform 1.15s cubic-bezier(.76,0,.24,1)';
+      m.style.transform = `translate(${((b.left + b.width / 2) - (a.left + a.width / 2)).toFixed(1)}px, ${((b.top + b.height / 2) - (a.top + a.height / 2)).toFixed(1)}px) scale(${k.toFixed(4)})`;
+      intro.classList.add('out');
+      setTimeout(() => html.classList.add('ready'), 350);   // le carrousel apparaît pendant que le nom monte
+      setTimeout(ready, 1180);
+    };
+    setTimeout(finish, 1500);
+    addEventListener('keydown', finish, { once: true });
+    intro.addEventListener('click', finish);
+  }
+
+
+  /* ---------- Menu du téléphone ---------- */
+  { const mb = document.getElementById('menu-btn'), mm = document.getElementById('m-menu'), bar = document.querySelector('.top');
+    const setM = o => { mm.hidden = !o; mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Fermer' : 'Menu'; document.body.classList.toggle('menu-open', o); bar.classList.toggle('menu', o); if (o) mm.querySelector('a').focus({ preventScroll: true }); };
+    mb.addEventListener('click', () => setM(mm.hidden));
+    mm.addEventListener('click', e => { if (e.target.closest('a')) setM(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !mm.hidden) { setM(false); mb.focus(); } });
+    addEventListener('resize', () => { if (innerWidth > 860 && !mm.hidden) setM(false); }); }
+
+
+  /* ---------- Sections qui passent au beige (comme le portfolio) ---------- */
+  { const zones = [...document.querySelectorAll('[data-dark]')];
+    const darkIO = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) document.body.classList.add('inverted');
+      else if (!zones.some(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5; })) document.body.classList.remove('inverted');
+    }), { rootMargin: '-50% 0px -50% 0px' });
+    zones.forEach(s => darkIO.observe(s)); }
+
+  /* ---------- Contact ---------- */
+  const copy = $('copy');
+  const reset = () => setTimeout(() => copy.textContent = "Copier l'adresse", 2000);
+  copy.addEventListener('click', () => {
+    const fb = () => { const r = document.createRange(); r.selectNodeContents($('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Adresse sélectionnée'; reset(); };
+    try { navigator.clipboard.writeText('contact@obturastudio.fr').then(() => { copy.textContent = 'Adresse copiée'; reset(); }, fb); } catch (e) { fb(); }
+  });
+  $('brief').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = $('brief-text').value.trim(), note = $('note');
+    if (!t) { note.textContent = 'Écrivez une phrase sur votre projet avant d’envoyer.'; $('brief-text').focus(); return; }
+    location.href = 'mailto:contact@obturastudio.fr?subject=' + encodeURIComponent('Projet de site') + '&body=' + encodeURIComponent(t);
+    note.textContent = 'Votre messagerie s’ouvre avec ce texte. Si rien ne s’ouvre, copiez l’adresse ci-dessus.';
+  });
+
+  /* ---------- Services : les lignes montent à leur tour ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.s-min li').forEach((li, i) => { li.style.transitionDelay = (i * 90) + 'ms'; io.observe(li); });
+
+  /* ---------- Le carrousel : les pages du studio sur un tambour (voir ObturaScreens et ObturaCarousel) ---------- */
+  const views = ObturaScreens.views;
+  ObturaCarousel({
+    el: $('ring'), canvas: $('ring-gl'), count: views.length, textures: ObturaScreens.build(), reduce,
+    active: () => html.classList.contains('ready'),
+    share: () => innerWidth < 700 ? .9 : .66, maxH: .9, slow: 1.35,
+    onChange: i => { $('p-name').textContent = views[i].name; $('p-type').textContent = views[i].sub; },
+    onOpen: i => { const a = document.createElement('a'); a.href = views[i].link; a.dataset.label = views[i].name; document.body.appendChild(a); a.click(); a.remove(); }
+  });
+
+  /* ---------- Défilement : la page vers la droite, les images qui arrivent, le menu ---------- */
+  const tiles = [...document.querySelectorAll('.tile')], top = $('top');
+  const navLinks = [...document.querySelectorAll('.top nav a[href^="#"]')];
+  const layout = () => {
+    if (narrow() || reduce) { hz.style.height = ''; hzDist = 0; return; }
+    hzDist = track.scrollWidth - innerWidth;
+    hz.style.height = (hzDist + innerHeight) + 'px';
+  };
+  function scroll() {
+    const H = innerHeight, Wd = innerWidth;
+    top.classList.toggle('solid', scrollY > 20);
+    { const r = hz.getBoundingClientRect(); top.classList.toggle('dark', r.top <= 40 && r.bottom > 40); }
+    if (hzDist > 0) {
+      const p = clamp(-hz.getBoundingClientRect().top / hzDist);
+      track.style.transform = `translate3d(${(-p * hzDist).toFixed(1)}px,0,0)`;
+      tiles.forEach(t => { if (!t.classList.contains('in') && t.getBoundingClientRect().left < Wd * .92) t.classList.add('in'); });
+      const cl = contact.getBoundingClientRect().left;
+      contact.style.setProperty('--r', clamp(cl / Wd).toFixed(3));
+    } else tiles.forEach(t => t.classList.add('in'));
+    // le lien du menu de la section en cours
+    const y = scrollY + H * .4, sv = $('services');
+    let cur_ = '#accueil';
+    if (y >= sv.offsetTop) cur_ = '#services';
+    if (y >= hz.offsetTop) cur_ = '#studio';
+    if (hzDist > 0 && scrollY >= hz.offsetTop + hzDist * .82) cur_ = '#contact';
+    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === cur_));
+  }
+  let tick = false;
+  const req = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; scroll(); }); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', () => { layout(); req(); });
+  const toHash = () => { if (!location.hash) return; const t = document.querySelector(location.hash); if (t) scrollTo(0, yOf(t)); };
+  addEventListener('load', () => { layout(); toHash(); req(); });
+  layout(); toHash(); scroll();
+
+
+})();
+</script>
+<script>
+/*NAV-JS*/
+/* Menu du haut : la pastille suit le lien survolé, chaque mot est doublé pour rouler, la page en cours est marquée. */
+(() => {
+  const nav = document.querySelector('.top nav');
+  if (!nav) return;
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const links = [...nav.querySelectorAll('a')];
+  links.forEach(a => {
+    if (!a.querySelector('.rl')) { const t = a.textContent.trim(); a.innerHTML = `<span class="rl"><span>${t}</span></span>`; a.setAttribute('aria-label', t); }
+    const target = a.getAttribute('href').split('#')[0];
+    if (target && target === here) { a.classList.add('here'); a.setAttribute('aria-current', 'page'); }
+  });
+  document.querySelectorAll('.m-menu nav a').forEach(a => { if (a.getAttribute('href').split('#')[0] === here) a.setAttribute('aria-current', 'page'); });
+  const hl = document.createElement('span'); hl.className = 'hl'; hl.setAttribute('aria-hidden', 'true'); nav.prepend(hl);
+  const move = a => { hl.style.width = a.offsetWidth + 'px'; hl.style.transform = `translateX(${a.offsetLeft}px)`; };
+  links.forEach(a => {
+    a.addEventListener('pointerenter', () => { if (!nav.classList.contains('hov')) { hl.style.transition = 'none'; move(a); void hl.offsetWidth; hl.style.transition = ''; } move(a); nav.classList.add('hov'); });
+    a.addEventListener('focus', () => { move(a); nav.classList.add('hov'); });
+  });
+  nav.addEventListener('pointerleave', () => nav.classList.remove('hov'));
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) nav.classList.remove('hov'); });
+})();
+/*END-NAV-JS*/
+</script>
+
+</body>
+</html>
